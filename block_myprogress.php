@@ -148,12 +148,15 @@ class block_myprogress extends block_base {
         global $USER;
         $units = [];
         foreach ($progress->units as $unit) {
+            // Next step: a resubmission first, then a task already started, then one not started.
             $next = null;
-            foreach ($unit->assessments as $assessment) {
-                if (in_array($assessment->status, ['resubmit', 'notstarted', 'started'], true) && $assessment->url) {
-                    $next = ['name' => $assessment->name, 'url' => $assessment->url,
-                        'action' => get_string('next_' . $assessment->status, 'block_myprogress')];
-                    break;
+            foreach (['resubmit', 'started', 'notstarted'] as $wanted) {
+                foreach ($unit->assessments as $assessment) {
+                    if ($assessment->status === $wanted && $assessment->url) {
+                        $next = ['name' => $assessment->name, 'url' => $assessment->url,
+                            'action' => get_string('next_' . $wanted, 'block_myprogress')];
+                        break 2;
+                    }
                 }
             }
             $units[] = [
