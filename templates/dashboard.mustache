@@ -1,0 +1,41 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_myprogress/dashboard
+
+    Each of the learner's courses with units achieved, and anything waiting on them.
+
+    Example context (json):
+    {
+        "courses": [
+            {"name": "CHC52025 Term 1", "url": "https://example.com/course/view.php?id=2",
+             "bar": {"percent": 40, "achieved": 2, "total": 5, "summary": "2 of 5 units competent"},
+             "haschips": true, "chips": [{"status": "resubmit", "label": "1 to resubmit"}]}
+        ]
+    }
+}}
+<div class="block-myprogress">
+    <ul class="list-unstyled mb-0">
+        {{#courses}}
+        <li class="bmp-course mb-3">
+            <a class="bmp-coursename" href="{{url}}">{{name}}</a>
+            {{#bar}}{{> block_myprogress/bar }}{{/bar}}
+            {{#haschips}}<div class="bmp-chips">{{#chips}}<span class="badge bmp-badge bmp-badge-{{status}}">{{label}}</span>{{/chips}}</div>{{/haschips}}
+        </li>
+        {{/courses}}
+    </ul>
+</div>

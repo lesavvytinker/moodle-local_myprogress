@@ -1,0 +1,64 @@
+.block-myprogress .bmp-unit {
+    padding: .5rem 0;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.block-myprogress .bmp-unit:last-child {
+    border-bottom: 0;
+}
+
+.block-myprogress .bmp-code {
+    font-weight: 600;
+}
+
+.block-myprogress .bmp-badge {
+    margin-right: .35rem;
+    font-weight: 600;
+}
+
+.block-myprogress .bmp-badge-competent {
+    background-color: #1e7b34;
+    color: #fff;
+}
+
+.block-myprogress .bmp-badge-resubmit {
+    background-color: #a1281f;
+    color: #fff;
+}
+
+.block-myprogress .bmp-badge-notyetcompetent {
+    background-color: #6c2a2a;
+    color: #fff;
+}
+
+.block-myprogress .bmp-badge-marking {
+    background-color: #f0b429;
+    color: #212529;
+}
+
+.block-myprogress .bmp-badge-inprogress {
+    background-color: #0f6cbf;
+    color: #fff;
+}
+
+.block-myprogress .bmp-badge-notstarted {
+    background-color: #e9ecef;
+    color: #212529;
+}
+
+.block-myprogress .bmp-next {
+    margin-top: .25rem;
+}
+
+.block-myprogress .bmp-attention {
+    color: #a1281f;
+    font-weight: 600;
+}
+
+.block-myprogress .bmp-progress-bar {
+    background-color: #1e7b34;
+}
+
+.block-myprogress .bmp-coursename {
+    font-weight: 700;
+}

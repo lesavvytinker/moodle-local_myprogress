@@ -1,0 +1,48 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_myprogress/course
+
+    A learner's units in this course: a progress bar, each unit's status, and what to do next.
+
+    Example context (json):
+    {
+        "bar": {"percent": 40, "achieved": 2, "total": 5, "summary": "2 of 5 units competent"},
+        "attention": "1 unit needs resubmitting",
+        "units": [
+            {"code": "CHCCCS007", "name": "Develop and implement service programs", "status": "competent", "label": "Competent", "note": "", "next": null},
+            {"code": "CHCLEG001", "name": "Work legally and ethically", "status": "resubmit", "label": "Resubmit", "note": "", "next": {"name": "Case study", "url": "https://example.com/mod/assign/view.php?id=4", "action": "Resubmit"}},
+            {"code": "CHCDIV001", "name": "Work with diverse people", "status": "marking", "label": "Being marked", "note": "", "next": null}
+        ],
+        "summaryurl": "https://example.com/report/evidencereporter/print.php?userid=3"
+    }
+}}
+<div class="block-myprogress">
+    {{#bar}}{{> block_myprogress/bar }}{{/bar}}
+    {{#attention}}<p class="bmp-attention mb-2" role="status">{{.}}</p>{{/attention}}
+    <ul class="list-unstyled bmp-units mb-3">
+        {{#units}}
+        <li class="bmp-unit bmp-{{status}}">
+            <span class="badge bmp-badge bmp-badge-{{status}}">{{label}}</span>
+            <span class="bmp-unitname"><span class="bmp-code">{{code}}</span> {{name}}</span>
+            {{#note}}<span class="bmp-note small text-muted">({{.}})</span>{{/note}}
+            {{#next}}<div class="bmp-next small"><a href="{{url}}">{{action}}: {{name}}</a></div>{{/next}}
+        </li>
+        {{/units}}
+    </ul>
+    <a class="btn btn-secondary btn-sm" href="{{summaryurl}}">{{#str}} evidencesummary, block_myprogress {{/str}}</a>
+</div>
