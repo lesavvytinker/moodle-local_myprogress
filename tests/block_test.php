@@ -81,6 +81,11 @@ final class block_test extends \advanced_testcase {
         $this->assertSame('CHC52025 Term 1', $dashboard['courses'][0]['name']);
         $this->assertFalse($dashboard['courses'][0]['haschips']);
 
+        // The progress bar follows Evidence Reporter's terminology profile.
+        set_config('profile', 'highered', 'report_evidencereporter');
+        $this->assertSame('1 of 2 units achieved', \block_myprogress::export_course($progress)['bar']['summary']);
+        set_config('profile', 'auvet', 'report_evidencereporter');
+
         // A unit to resubmit is called out.
         $progress->counts['resubmit'] = 1;
         $progress->units[1]->status = 'resubmit';

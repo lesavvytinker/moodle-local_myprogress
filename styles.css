@@ -26,6 +26,7 @@
     color: #fff;
 }
 
+.block-myprogress .bmp-badge-noattempts,
 .block-myprogress .bmp-badge-notyetcompetent {
     background-color: #6c2a2a;
     color: #fff;

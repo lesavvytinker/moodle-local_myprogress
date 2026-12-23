@@ -36,4 +36,4 @@ $string['next_started'] = 'Continue';
 $string['pluginname'] = 'My progress';
 $string['privacy:metadata'] = 'The My progress block stores no personal data. It shows learners their own progress, from Evidence Reporter.';
 $string['staffnote'] = 'My progress shows each learner their own units and what to do next. Staff see nothing here.';
-$string['unitsachieved'] = '{$a->achieved} of {$a->total} units competent';
+$string['unitsachieved'] = '{$a->achieved} of {$a->total} units {$a->word}';

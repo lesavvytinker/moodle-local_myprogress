@@ -134,7 +134,8 @@ class block_myprogress extends block_base {
             'percent' => $percent,
             'achieved' => $achieved,
             'total' => $total,
-            'summary' => get_string('unitsachieved', 'block_myprogress', (object) ['achieved' => $achieved, 'total' => $total]),
+            'summary' => get_string('unitsachieved', 'block_myprogress', (object) ['achieved' => $achieved, 'total' => $total,
+                'word' => core_text::strtolower(\report_evidencereporter\local\terms::str('mp_competent'))]),
         ];
     }
 

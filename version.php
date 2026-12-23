@@ -25,11 +25,11 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'block_myprogress';
-$plugin->version   = 2027011101;
+$plugin->version   = 2027013300;
 $plugin->requires  = 2024100700; // Moodle 4.5.
 $plugin->supported = [405, 502];
 $plugin->maturity  = MATURITY_ALPHA;
-$plugin->release   = '0.1.1';
+$plugin->release   = '0.1.2';
 $plugin->dependencies = [
-    'report_evidencereporter' => 2027011101, // Evidence Reporter 0.61.1: learner progress.
+    'report_evidencereporter' => 2027013300, // Evidence Reporter 0.83.0: No attempts left, wording.
 ];

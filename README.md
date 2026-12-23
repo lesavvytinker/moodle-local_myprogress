@@ -14,6 +14,7 @@ Staff see nothing (a short note while editing the course, so they know what it i
 | Status | Meaning |
 |---|---|
 | Resubmit | An assessment for the unit was marked not satisfactory, with feedback, and the learner can see it |
+| No attempts left | An assessment for the unit wasn't passed and every attempt has been used |
 | Not started | Nothing submitted for the unit yet |
 | In progress | Some assessments done or started |
 | Being marked | Submitted and waiting, or marked but the result isn't released to the learner yet |
