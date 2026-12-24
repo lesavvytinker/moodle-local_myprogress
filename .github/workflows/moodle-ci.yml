@@ -72,6 +72,17 @@ jobs:
           sudo locale-gen en_AU.UTF-8
           echo "NVM_DIR=$HOME/.nvm" >> $GITHUB_ENV
 
+      - name: Allow access to Evidence Reporter while its repository is private
+        env:
+          EVIDENCE_REPORTER_TOKEN: ${{ secrets.EVIDENCE_REPORTER_TOKEN }}
+        run: |
+          if [ -n "$EVIDENCE_REPORTER_TOKEN" ]; then
+            repo=github.com/lesavvytinker/moodle-report_evidencereporter
+            git config --global "url.https://x-access-token:${EVIDENCE_REPORTER_TOKEN}@${repo}.insteadOf" "https://${repo}"
+          else
+            echo "No EVIDENCE_REPORTER_TOKEN secret: using the public repository."
+          fi
+
       - name: Add Evidence Reporter (required)
         run: moodle-plugin-ci add-plugin lesavvytinker/moodle-report_evidencereporter
 
